@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPulse India - Top Movers Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #1a1a1a;
+            color: white;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            background-color: #2a2a2a;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        button {
+            background-color: #3B82F6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #2563EB;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #333;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .positive {
+            color: #10B981;
+        }
+        .negative {
+            color: #EF4444;
+        }
+        .loading {
+            color: #F59E0B;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>FinPulse India - Top Movers Test</h1>
+        
+        <div class="test-section">
+            <h2>Backend API Tests</h2>
+            <button onclick="testGainers()">Test Gainers API</button>
+            <button onclick="testLosers()">Test Losers API</button>
+            <button onclick="testBothMovers()">Test Both API Endpoints</button>
+            <div id="api-results" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Frontend Integration Test</h2>
+            <button onclick="testFrontendMovers()">Test Frontend loadTopMovers()</button>
+            <button onclick="simulateRefreshClick()">Simulate Refresh Button Click</button>
+            <div id="frontend-results" class="result"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>Live Top Movers Display</h2>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1;">
+                    <h3>Top Gainers</h3>
+                    <div id="gainers-display"></div>
+                </div>
+                <div style="flex: 1;">
+                    <h3>Top Losers</h3>
+                    <div id="losers-display"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const backendUrl = 'http://127.0.0.1:8000';
+
+        // API Call utility
+        async function apiCall(endpoint) {
+            try {
+                console.log(`Making API call to: ${backendUrl}${endpoint}`);
+                const response = await fetch(`${backendUrl}${endpoint}`);
+                console.log(`Response status: ${response.status}`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                console.log('Response data:', data);
+                return data;
+            } catch (error) {
+                console.error(`API call failed for ${endpoint}:`, error);
+                throw error;
+            }
+        }
+
+        // Test functions
+        async function testGainers() {
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.innerHTML = '<span class="loading">Loading gainers...</span>';
+            resultsDiv.className = 'result loading';
+            
+            try {
+                const response = await apiCall('/api/v1/market/movers?type=gainers&limit=5');
+                resultsDiv.innerHTML = `Gainers API Response:\n${JSON.stringify(response, null, 2)}`;
+                resultsDiv.className = 'result positive';
+                displayMovers(response.data, 'gainers-display');
+            } catch (error) {
+                resultsDiv.innerHTML = `Error: ${error.message}`;
+                resultsDiv.className = 'result negative';
+            }
+        }
+
+        async function testLosers() {
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.innerHTML = '<span class="loading">Loading losers...</span>';
+            resultsDiv.className = 'result loading';
+            
+            try {
+                const response = await apiCall('/api/v1/market/movers?type=losers&limit=5');
+                resultsDiv.innerHTML = `Losers API Response:\n${JSON.stringify(response, null, 2)}`;
+                resultsDiv.className = 'result positive';
+                displayMovers(response.data, 'losers-display');
+            } catch (error) {
+                resultsDiv.innerHTML = `Error: ${error.message}`;
+                resultsDiv.className = 'result negative';
+            }
+        }
+
+        async function testBothMovers() {
+            const resultsDiv = document.getElementById('api-results');
+            resultsDiv.innerHTML = '<span class="loading">Loading both gainers and losers...</span>';
+            resultsDiv.className = 'result loading';
+            
+            try {
+                const [gainersResponse, losersResponse] = await Promise.all([
+                    apiCall('/api/v1/market/movers?type=gainers&limit=5'),
+                    apiCall('/api/v1/market/movers?type=losers&limit=5')
+                ]);
+                
+                resultsDiv.innerHTML = `Both API Responses:\n\nGainers:\n${JSON.stringify(gainersResponse, null, 2)}\n\nLosers:\n${JSON.stringify(losersResponse, null, 2)}`;
+                resultsDiv.className = 'result positive';
+                
+                displayMovers(gainersResponse.data, 'gainers-display');
+                displayMovers(losersResponse.data, 'losers-display');
+            } catch (error) {
+                resultsDiv.innerHTML = `Error: ${error.message}`;
+                resultsDiv.className = 'result negative';
+            }
+        }
+
+        async function testFrontendMovers() {
+            const resultsDiv = document.getElementById('frontend-results');
+            resultsDiv.innerHTML = '<span class="loading">Testing frontend loadTopMovers() function...</span>';
+            resultsDiv.className = 'result loading';
+            
+            try {
+                // Simulate the frontend loadTopMovers function
+                console.log('Starting loadTopMovers test...');
+                console.debug('API call: /api/v1/market/movers?type=gainers&limit=5');
+                
+                const gainersResponse = await apiCall('/api/v1/market/movers?type=gainers&limit=5');
+                console.debug('Gainers response received:', gainersResponse);
+                
+                const losersResponse = await apiCall('/api/v1/market/movers?type=losers&limit=5');
+                console.debug('Losers response received:', losersResponse);
+                
+                if (gainersResponse.status === 'success' && losersResponse.status === 'success') {
+                    resultsDiv.innerHTML = `Frontend Test SUCCESS!\n\nGainers loaded: ${gainersResponse.data.length} stocks\nLosers loaded: ${losersResponse.data.length} stocks\n\nData structure looks correct.`;
+                    resultsDiv.className = 'result positive';
+                    
+                    displayMovers(gainersResponse.data, 'gainers-display');
+                    displayMovers(losersResponse.data, 'losers-display');
+                } else {
+                    throw new Error('API response status is not success');
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = `Frontend Test FAILED: ${error.message}`;
+                resultsDiv.className = 'result negative';
+                console.error('Frontend test error:', error);
+            }
+        }
+
+        function simulateRefreshClick() {
+            const resultsDiv = document.getElementById('frontend-results');
+            resultsDiv.innerHTML = '<span class="loading">Simulating refresh button click...</span>';
+            resultsDiv.className = 'result loading';
+            
+            // Simulate the refresh functionality
+            setTimeout(async () => {
+                await testFrontendMovers();
+                resultsDiv.innerHTML += '\n\nRefresh simulation completed!';
+            }, 1000);
+        }
+
+        function displayMovers(movers, containerId) {
+            const container = document.getElementById(containerId);
+            if (!container || !movers) return;
+            
+            container.innerHTML = movers.map(stock => `
+                <div style="display: flex; justify-content: space-between; padding: 8px; background: #444; margin: 4px 0; border-radius: 4px;">
+                    <div>
+                        <strong>${stock.symbol}</strong><br>
+                        <small>Vol: ${(stock.totalTradedVolume / 1000000).toFixed(1)}M</small>
+                    </div>
+                    <div style="text-align: right;">
+                        <div>₹${stock.lastPrice}</div>
+                        <div class="${stock.pChange >= 0 ? 'positive' : 'negative'}">
+                            ${stock.change >= 0 ? '+' : ''}${stock.change} (${stock.pChange >= 0 ? '+' : ''}${stock.pChange}%)
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            console.log('Top Movers Test Page Loaded');
+            testBothMovers();
+        });
+    </script>
+</body>
+</html>

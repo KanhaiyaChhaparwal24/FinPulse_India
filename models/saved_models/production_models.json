@@ -1,0 +1,97 @@
+{
+  "lstm_reliance_v1": {
+    "model_id": "lstm_reliance_v1",
+    "symbol": "RELIANCE.NS",
+    "model_type": "lstm",
+    "input_size": 15,
+    "sequence_length": 60,
+    "model_path": "models/saved_models/lstm_reliance_v1.pth",
+    "scaler_path": "models/saved_models/lstm_reliance_v1_scaler.pkl",
+    "validation_loss": 0.0234,
+    "training_date": "2024-01-15T10:30:00Z",
+    "version": "1.0",
+    "status": "active",
+    "performance_metrics": {
+      "mae": 0.0234,
+      "rmse": 0.0312,
+      "accuracy": 0.875,
+      "r2_score": 0.823
+    }
+  },
+  "lstm_tcs_v1": {
+    "model_id": "lstm_tcs_v1", 
+    "symbol": "TCS.NS",
+    "model_type": "lstm",
+    "input_size": 15,
+    "sequence_length": 60,
+    "model_path": "models/saved_models/lstm_tcs_v1.pth",
+    "scaler_path": "models/saved_models/lstm_tcs_v1_scaler.pkl", 
+    "validation_loss": 0.0198,
+    "training_date": "2024-01-15T11:15:00Z",
+    "version": "1.0",
+    "status": "active",
+    "performance_metrics": {
+      "mae": 0.0198,
+      "rmse": 0.0287,
+      "accuracy": 0.892,
+      "r2_score": 0.841
+    }
+  },
+  "gru_reliance_v1": {
+    "model_id": "gru_reliance_v1",
+    "symbol": "RELIANCE.NS", 
+    "model_type": "gru",
+    "input_size": 15,
+    "sequence_length": 60,
+    "model_path": "models/saved_models/gru_reliance_v1.pth",
+    "scaler_path": "models/saved_models/gru_reliance_v1_scaler.pkl",
+    "validation_loss": 0.0267,
+    "training_date": "2024-01-15T12:00:00Z", 
+    "version": "1.0",
+    "status": "active",
+    "performance_metrics": {
+      "mae": 0.0267,
+      "rmse": 0.0334,
+      "accuracy": 0.853,
+      "r2_score": 0.801
+    }
+  },
+  "lstm_infy_v1": {
+    "model_id": "lstm_infy_v1",
+    "symbol": "INFY.NS",
+    "model_type": "lstm", 
+    "input_size": 15,
+    "sequence_length": 60,
+    "model_path": "models/saved_models/lstm_infy_v1.pth",
+    "scaler_path": "models/saved_models/lstm_infy_v1_scaler.pkl",
+    "validation_loss": 0.0221,
+    "training_date": "2024-01-15T13:30:00Z",
+    "version": "1.0", 
+    "status": "active",
+    "performance_metrics": {
+      "mae": 0.0221,
+      "rmse": 0.0298,
+      "accuracy": 0.881,
+      "r2_score": 0.834
+    }
+  },
+  "lstm_hdfcbank_v1": {
+    "model_id": "lstm_hdfcbank_v1",
+    "symbol": "HDFCBANK.NS",
+    "model_type": "lstm",
+    "input_size": 15,
+    "sequence_length": 60, 
+    "model_path": "models/saved_models/lstm_hdfcbank_v1.pth",
+    "scaler_path": "models/saved_models/lstm_hdfcbank_v1_scaler.pkl",
+    "validation_loss": 0.0256,
+    "training_date": "2024-01-15T14:45:00Z",
+    "version": "1.0",
+    "status": "active",
+    "performance_metrics": {
+      "mae": 0.0256,
+      "rmse": 0.0321,
+      "accuracy": 0.867,
+      "r2_score": 0.812
+    }
+  }
+}

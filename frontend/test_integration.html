@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPulse Integration Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #1a1a1a; color: white; }
+        .test-result { margin: 10px 0; padding: 10px; border-radius: 5px; }
+        .success { background: #2d5016; border: 1px solid #4ade80; }
+        .error { background: #7f1d1d; border: 1px solid #f87171; }
+        .loading { background: #374151; border: 1px solid #6b7280; }
+        button { padding: 10px 20px; margin: 10px 0; background: #3b82f6; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #2563eb; }
+        pre { background: #111; padding: 10px; border-radius: 5px; overflow: auto; }
+    </style>
+</head>
+<body>
+    <h1>🧪 FinPulse India - Integration Test</h1>
+    
+    <div id="backend-status" class="test-result loading">
+        🔄 Testing backend connection...
+    </div>
+    
+    <div id="news-test" class="test-result loading">
+        🔄 Testing news API...
+    </div>
+    
+    <div id="analytics-test" class="test-result loading">
+        🔄 Testing analytics API...
+    </div>
+    
+    <div id="market-test" class="test-result loading">
+        🔄 Testing market movers API...
+    </div>
+
+    <button onclick="runTests()">🔄 Run Tests Again</button>
+
+    <h2>📝 Test Results:</h2>
+    <pre id="test-log"></pre>
+
+    <script>
+        const backendUrl = 'http://127.0.0.1:8000';
+        let testLog = [];
+
+        function log(message) {
+            testLog.push(`${new Date().toLocaleTimeString()} - ${message}`);
+            document.getElementById('test-log').textContent = testLog.join('\n');
+        }
+
+        function updateTestResult(id, status, message) {
+            const element = document.getElementById(id);
+            element.className = `test-result ${status}`;
+            element.innerHTML = status === 'success' ? `✅ ${message}` : 
+                              status === 'error' ? `❌ ${message}` : 
+                              `🔄 ${message}`;
+        }
+
+        async function testBackendConnection() {
+            try {
+                log('Testing backend connection...');
+                const response = await fetch(`${backendUrl}/docs`);
+                if (response.ok) {
+                    updateTestResult('backend-status', 'success', 'Backend server is running and accessible');
+                    log('✅ Backend connection successful');
+                    return true;
+                } else {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+            } catch (error) {
+                updateTestResult('backend-status', 'error', `Backend connection failed: ${error.message}`);
+                log(`❌ Backend connection failed: ${error.message}`);
+                return false;
+            }
+        }
+
+        async function testNewsAPI() {
+            try {
+                log('Testing news API...');
+                const response = await fetch(`${backendUrl}/api/v1/news/latest`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                if (data.status === 'success' && data.data) {
+                    const totalArticles = Object.values(data.data).reduce((sum, articles) => sum + articles.length, 0);
+                    const sources = Object.keys(data.data);
+                    updateTestResult('news-test', 'success', 
+                        `News API working: ${totalArticles} articles from ${sources.length} sources (${sources.join(', ')})`);
+                    log(`✅ News API: ${totalArticles} articles fetched successfully`);
+                    return true;
+                } else {
+                    throw new Error('Invalid response format');
+                }
+            } catch (error) {
+                updateTestResult('news-test', 'error', `News API failed: ${error.message}`);
+                log(`❌ News API failed: ${error.message}`);
+                return false;
+            }
+        }
+
+        async function testAnalyticsAPI() {
+            try {
+                log('Testing analytics API...');
+                const response = await fetch(`${backendUrl}/api/v1/analytics/summary`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                updateTestResult('analytics-test', 'success', 
+                    `Analytics API working: Received ${Object.keys(data).length} data sections`);
+                log(`✅ Analytics API: Data received successfully`);
+                return true;
+            } catch (error) {
+                updateTestResult('analytics-test', 'error', `Analytics API failed: ${error.message}`);
+                log(`❌ Analytics API failed: ${error.message}`);
+                return false;
+            }
+        }
+
+        async function testMarketAPI() {
+            try {
+                log('Testing market movers API...');
+                const response = await fetch(`${backendUrl}/api/v1/market/movers?type=gainers&limit=5`);
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                
+                const data = await response.json();
+                if (data.status === 'success') {
+                    updateTestResult('market-test', 'success', 
+                        `Market API working: ${data.data?.length || 0} movers received`);
+                    log(`✅ Market API: Data received successfully`);
+                } else {
+                    // Market API might fail due to NSE restrictions, but that's expected
+                    updateTestResult('market-test', 'error', 
+                        `Market API returned error (expected due to NSE restrictions): ${data.detail || 'Unknown error'}`);
+                    log(`⚠️ Market API: Expected failure due to NSE API restrictions`);
+                }
+                return true;
+            } catch (error) {
+                updateTestResult('market-test', 'error', `Market API failed: ${error.message}`);
+                log(`❌ Market API failed: ${error.message}`);
+                return false;
+            }
+        }
+
+        async function runTests() {
+            log('🚀 Starting integration tests...');
+            
+            const backendOk = await testBackendConnection();
+            if (backendOk) {
+                await Promise.all([
+                    testNewsAPI(),
+                    testAnalyticsAPI(),
+                    testMarketAPI()
+                ]);
+            }
+            
+            log('🏁 Tests completed!');
+        }
+
+        // Run tests when page loads
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>

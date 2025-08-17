@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinPulse India - Advanced Financial Analytics</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    
+    <!-- Animations -->
+    <script src="https://cdn.jsdelivr.net/npm/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-grid"></div>
+    <div class="bg-gradient"></div>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">
+                <div class="logo-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h1>FinPulse India</h1>
+                <p>Advanced Financial Analytics Platform</p>
+            </div>
+            <div class="loading-animation">
+                <div class="loading-bar">
+                    <div class="loading-progress"></div>
+                </div>
+                <div class="loading-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <span class="brand-text">FinPulse India</span>
+                <span class="brand-beta">BETA</span>
+            </div>
+            
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#markets" class="nav-link" data-section="markets">
+                    <i class="fas fa-chart-candlestick"></i>
+                    <span>Markets</span>
+                </a>
+                <a href="#portfolio" class="nav-link" data-section="portfolio">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Portfolio</span>
+                </a>
+                <a href="#news" class="nav-link" data-section="news">
+                    <i class="fas fa-newspaper"></i>
+                    <span>News</span>
+                </a>
+                <a href="#analytics" class="nav-link" data-section="analytics">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="#predictions" class="nav-link" data-section="predictions">
+                    <i class="fas fa-brain"></i>
+                    <span>AI Predictions</span>
+                </a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="notification-btn">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-profile">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face&auto=format" alt="User" class="user-avatar">
+                    <span class="user-name">John Doe</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>Market Dashboard</h1>
+                    <p>Real-time financial data and analytics</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-secondary">
+                        <i class="fas fa-download"></i>
+                        Export
+                    </button>
+                    <button class="btn btn-primary" id="refresh-dashboard">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <!-- Market Status Cards -->
+            <div class="stats-grid">
+                <div class="stat-card market-status">
+                    <div class="stat-icon">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Market Status</h3>
+                        <p class="stat-value market-open">OPEN</p>
+                        <span class="stat-label">NSE & BSE Trading</span>
+                    </div>
+                    <div class="stat-chart">
+                        <div class="pulse-indicator"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon nifty">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>NIFTY 50</h3>
+                        <p class="stat-value" id="nifty-value">21,432.95</p>
+                        <span class="stat-change positive" id="nifty-change">+245.67 (+1.16%)</span>
+                    </div>
+                    <div class="stat-chart">
+                        <canvas id="nifty-mini-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon sensex">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>SENSEX</h3>
+                        <p class="stat-value" id="sensex-value">70,842.33</p>
+                        <span class="stat-change positive" id="sensex-change">+512.89 (+0.73%)</span>
+                    </div>
+                    <div class="stat-chart">
+                        <canvas id="sensex-mini-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-card market-sentiment">
+                    <div class="stat-icon sentiment">
+                        <i class="fas fa-chart-pie" id="sentiment-icon"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Market Sentiment</h3>
+                        <p class="stat-value" id="sentiment-value">Bullish</p>
+                        <span class="stat-change" id="sentiment-ratio">68% Advancing</span>
+                    </div>
+                    <div class="stat-chart">
+                        <div class="sentiment-gauge" id="sentiment-gauge">
+                            <div class="gauge-fill" id="gauge-fill"></div>
+                            <div class="gauge-indicator" id="gauge-indicator"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Dashboard Grid -->
+            <div class="dashboard-grid">
+                <!-- Market Overview Chart -->
+                <div class="dashboard-card main-chart">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Market Overview</h2>
+                            <p>Intraday performance</p>
+                        </div>
+                        <div class="card-controls">
+                            <select class="time-selector" id="chart-timeframe">
+                                <option value="1D">1D</option>
+                                <option value="1W">1W</option>
+                                <option value="1M">1M</option>
+                                <option value="3M">3M</option>
+                                <option value="1Y">1Y</option>
+                            </select>
+                            <button class="chart-fullscreen">
+                                <i class="fas fa-expand"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <canvas id="main-market-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Top Movers -->
+                <div class="dashboard-card top-movers">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Top Movers</h2>
+                            <p>Today's performers</p>
+                        </div>
+                        <div class="card-controls">
+                            <div class="mover-tabs">
+                                <button class="mover-tab active" data-type="gainers">Gainers</button>
+                                <button class="mover-tab" data-type="losers">Losers</button>
+                            </div>
+                            <button class="chart-fullscreen" id="refresh-movers" title="Refresh Movers">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="movers-list" id="movers-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Portfolio Summary -->
+                <div class="dashboard-card portfolio-summary">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Portfolio</h2>
+                            <p>Your investments</p>
+                        </div>
+                        <div class="portfolio-value">
+                            <span class="portfolio-amount">₹12,45,678</span>
+                            <span class="portfolio-change positive">+₹23,456 (1.92%)</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="portfolio-distribution">
+                            <canvas id="portfolio-chart"></canvas>
+                        </div>
+                        <div class="portfolio-holdings">
+                            <div class="holding-item">
+                                <div class="holding-info">
+                                    <span class="holding-symbol">RELIANCE</span>
+                                    <span class="holding-shares">100 shares</span>
+                                </div>
+                                <div class="holding-value">
+                                    <span class="holding-amount">₹2,84,500</span>
+                                    <span class="holding-change positive">+2.5%</span>
+                                </div>
+                            </div>
+                            <div class="holding-item">
+                                <div class="holding-info">
+                                    <span class="holding-symbol">TCS</span>
+                                    <span class="holding-shares">50 shares</span>
+                                </div>
+                                <div class="holding-value">
+                                    <span class="holding-amount">₹1,99,360</span>
+                                    <span class="holding-change positive">+1.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Market News -->
+                <div class="dashboard-card market-news">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Market News</h2>
+                            <p>Latest updates</p>
+                        </div>
+                        <button class="view-all-btn">View All</button>
+                    </div>
+                    <div class="card-content">
+                        <div class="news-list" id="news-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Insights -->
+                <div class="dashboard-card ai-insights">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>AI Insights</h2>
+                            <p>Powered by machine learning</p>
+                        </div>
+                        <div class="ai-status">
+                            <div class="ai-indicator"></div>
+                            <span>Active</span>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="insights-list" id="insights-list">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Watchlist -->
+                <div class="dashboard-card watchlist">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Watchlist</h2>
+                            <p>Tracking 12 stocks</p>
+                        </div>
+                        <button class="add-stock-btn">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div class="watchlist-items" id="watchlist-items">
+                            <!-- Dynamic content -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other sections will be added -->
+        <section id="markets" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>Live Markets</h1>
+                    <p>Real-time Indian stock exchange data and analysis</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refresh-markets">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" id="add-to-watchlist">
+                        <i class="fas fa-star"></i>
+                        Watchlist
+                    </button>
+                </div>
+            </div>
+
+            <!-- Market Overview Cards -->
+            <div class="market-overview-grid">
+                <div class="market-index-card nifty-card">
+                    <div class="index-header">
+                        <div class="index-info">
+                            <h3>NIFTY 50</h3>
+                            <span class="exchange">NSE</span>
+                        </div>
+                        <div class="index-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="index-value" id="markets-nifty-value">24,650.75</div>
+                    <div class="index-change positive" id="markets-nifty-change">+125.50 (+0.51%)</div>
+                    <div class="index-stats">
+                        <span>Volume: 2.4B</span>
+                        <span>Advances: 32</span>
+                    </div>
+                </div>
+
+                <div class="market-index-card sensex-card">
+                    <div class="index-header">
+                        <div class="index-info">
+                            <h3>SENSEX</h3>
+                            <span class="exchange">BSE</span>
+                        </div>
+                        <div class="index-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                    </div>
+                    <div class="index-value" id="markets-sensex-value">82,800.25</div>
+                    <div class="index-change positive" id="markets-sensex-change">+280.75 (+0.34%)</div>
+                    <div class="index-stats">
+                        <span>Volume: 1.8B</span>
+                        <span>Advances: 19</span>
+                    </div>
+                </div>
+
+                <div class="market-index-card banknifty-card">
+                    <div class="index-header">
+                        <div class="index-info">
+                            <h3>BANK NIFTY</h3>
+                            <span class="exchange">NSE</span>
+                        </div>
+                        <div class="index-icon">
+                            <i class="fas fa-university"></i>
+                        </div>
+                    </div>
+                    <div class="index-value" id="markets-banknifty-value">54,235.60</div>
+                    <div class="index-change negative" id="markets-banknifty-change">-142.30 (-0.26%)</div>
+                    <div class="index-stats">
+                        <span>Volume: 890M</span>
+                        <span>Declines: 8</span>
+                    </div>
+                </div>
+
+                <div class="market-index-card niftyit-card">
+                    <div class="index-header">
+                        <div class="index-info">
+                            <h3>NIFTY IT</h3>
+                            <span class="exchange">NSE</span>
+                        </div>
+                        <div class="index-icon">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                    </div>
+                    <div class="index-value" id="markets-niftyit-value">41,890.45</div>
+                    <div class="index-change positive" id="markets-niftyit-change">+785.20 (+1.91%)</div>
+                    <div class="index-stats">
+                        <span>Volume: 456M</span>
+                        <span>Advances: 9</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Stocks Grid -->
+            <div class="live-stocks-section">
+                <div class="section-title-inline">
+                    <h2><i class="fas fa-fire"></i> Live Stock Quotes</h2>
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Stocks</button>
+                        <button class="filter-tab" data-filter="gainers">Top Gainers</button>
+                        <button class="filter-tab" data-filter="losers">Top Losers</button>
+                        <button class="filter-tab" data-filter="volume">Most Active</button>
+                    </div>
+                </div>
+                
+                <div class="stocks-grid" id="live-stocks-grid">
+                    <!-- Dynamic stock cards will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Market Heatmap -->
+            <div class="market-heatmap-section">
+                <div class="section-title-inline">
+                    <h2><i class="fas fa-th"></i> Market Heatmap</h2>
+                    <div class="heatmap-controls">
+                        <select id="heatmap-view" class="form-select">
+                            <option value="sector">By Sector</option>
+                            <option value="mcap">By Market Cap</option>
+                            <option value="volume">By Volume</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="market-heatmap-grid" id="market-heatmap-grid">
+                    <!-- Dynamic heatmap will be generated here -->
+                </div>
+            </div>
+
+            <!-- Market Statistics -->
+            <div class="market-stats-section">
+                <div class="stats-cards-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Advances</h4>
+                            <span class="stat-number positive" id="market-advances">1,247</span>
+                            <span class="stat-label">Stocks up today</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Declines</h4>
+                            <span class="stat-number negative" id="market-declines">892</span>
+                            <span class="stat-label">Stocks down today</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-minus"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Unchanged</h4>
+                            <span class="stat-number neutral" id="market-unchanged">234</span>
+                            <span class="stat-label">No change</span>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-area"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h4>Total Volume</h4>
+                            <span class="stat-number" id="market-volume">4.2B</span>
+                            <span class="stat-label">Shares traded</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="portfolio" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>Portfolio Management</h1>
+                    <p>Manage your investments and track performance</p>
+                </div>
+            </div>
+            <div class="coming-soon">
+                <i class="fas fa-briefcase"></i>
+                <h2>Portfolio Section</h2>
+                <p>Comprehensive portfolio management tools coming soon...</p>
+            </div>
+        </section>
+
+        <section id="news" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>Financial News</h1>
+                    <p>Latest market news and sentiment analysis</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refresh-news">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh News
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-card market-news" style="margin-top: 1rem;">
+                <div class="card-header">
+                    <div class="card-title">
+                        <h2>Latest Headlines</h2>
+                        <p>From multiple Indian financial sources</p>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <div class="news-list" id="news-page-list">
+                        <!-- Dynamic content -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>Advanced Analytics</h1>
+                    <p>Deep market analysis and insights</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refresh-analytics">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Analytics Grid -->
+            <div class="analytics-grid">
+                <!-- Row 1: Sector Performance & Top Movers -->
+                <div class="analytics-card sector-performance-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-chart-bar"></i> Sector Performance</h2>
+                            <p>Daily change by sector with trends</p>
+                        </div>
+                        <div class="chart-toggle">
+                            <button class="btn btn-sm" id="toggle-sector-view" data-view="list">
+                                <i class="fas fa-chart-pie"></i> Chart View
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="sector-performance-container">
+                            <div id="sector-performance" class="sector-performance-list"></div>
+                            <div id="sector-performance-chart" class="sector-performance-chart" style="display: none;">
+                                <canvas id="sector-pie-chart" width="400" height="300"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card top-movers-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-fire"></i> Top Movers</h2>
+                            <p>Today's best performers</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="analytics-top-movers" class="analytics-movers-list"></div>
+                    </div>
+                </div>
+                
+                <!-- Row 2: Sector Sentiment & ML Insights -->
+                <div class="analytics-card sentiment-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-brain"></i> Sector Sentiment</h2>
+                            <p>AI-powered sentiment analysis</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="sector-sentiment-analysis" class="sentiment-analysis"></div>
+                    </div>
+                </div>
+                
+                <div class="analytics-card ml-insights-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-robot"></i> ML Market Insights</h2>
+                            <p>Machine learning predictions</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="ml-market-insights" class="ml-insights"></div>
+                    </div>
+                </div>
+                
+                <!-- Row 3: Market Heatmap (Full Width) -->
+                <div class="analytics-card heatmap-card full-width">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-th"></i> Market Heatmap</h2>
+                            <p>Visual performance overview</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="market-heatmap" class="market-heatmap"></div>
+                    </div>
+                </div>
+                
+                <!-- Row 4: Advanced Technical Metrics (Full Width) -->
+                <div class="analytics-card metrics-card full-width">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-calculator"></i> Advanced Technical Metrics</h2>
+                            <p>Detailed technical and fundamental analysis</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="advanced-technical-metrics" class="advanced-metrics"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="predictions" class="content-section">
+            <div class="section-header">
+                <div class="section-title">
+                    <h1>AI Predictions</h1>
+                    <p>Machine learning powered market forecasts</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-secondary" id="refresh-predictions">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button class="btn btn-primary" id="model-health-check">
+                        <i class="fas fa-heart"></i>
+                        Model Health
+                    </button>
+                </div>
+            </div>
+
+            <!-- ML Model Status -->            
+            <div class="stats-grid" style="margin-bottom: 2rem;">
+                <div class="stat-card ml-status">
+                    <div class="stat-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>ML Models</h3>
+                        <p class="stat-value" id="ml-models-count">Loading...</p>
+                        <span class="stat-label" id="ml-models-status">Checking status...</span>
+                    </div>
+                    <div class="stat-chart">
+                        <div class="status-indicator active" id="ml-status-indicator"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card prediction-accuracy">
+                    <div class="stat-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>Avg Accuracy</h3>
+                        <p class="stat-value" id="prediction-accuracy">Loading...</p>
+                        <span class="stat-label">Last 30 predictions</span>
+                    </div>
+                    <div class="stat-chart">
+                        <div class="accuracy-gauge" id="accuracy-gauge"></div>
+                    </div>
+                </div>
+
+                <div class="stat-card market-sentiment-ai">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>AI Sentiment</h3>
+                        <p class="stat-value" id="ai-market-sentiment">Loading...</p>
+                        <span class="stat-label" id="ai-sentiment-confidence">Analyzing...</span>
+                    </div>
+                    <div class="stat-chart">
+                        <canvas id="sentiment-mini-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="stat-card api-discovery">
+                    <div class="stat-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>API Sources</h3>
+                        <p class="stat-value" id="active-apis">Loading...</p>
+                        <span class="stat-label" id="api-quality-score">Quality score...</span>
+                    </div>
+                    <div class="stat-chart">
+                        <div class="quality-indicator" id="api-quality-indicator"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Predictions Grid -->
+            <div class="dashboard-grid">
+                <!-- Stock Price Predictions -->
+                <div class="dashboard-card prediction-card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Stock Price Predictions</h2>
+                            <p>Next-day LSTM/GRU forecasts</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-secondary" id="compare-models">
+                                <i class="fas fa-balance-scale"></i>
+                                Compare
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="prediction-controls">
+                            <input type="text" id="prediction-stock-input" placeholder="Enter stock symbol (e.g., RELIANCE)" class="form-input">
+                            <select id="model-type-selector" class="form-select">
+                                <option value="lstm">LSTM Neural Network</option>
+                                <option value="gru">GRU Neural Network</option>
+                                <option value="transformer">Transformer Model</option>
+                                <option value="cnn-lstm">CNN-LSTM Hybrid</option>
+                                <option value="xgboost">XGBoost Ensemble</option>
+                                <option value="prophet">Prophet Time Series</option>
+                                <option value="ensemble">Ensemble (All Models)</option>
+                            </select>
+                            <select id="prediction-horizon" class="form-select">
+                                <option value="1">Next Day</option>
+                                <option value="3">3 Days</option>
+                                <option value="7">1 Week</option>
+                                <option value="14">2 Weeks</option>
+                                <option value="30">1 Month</option>
+                                <option value="90">3 Months</option>
+                            </select>
+                            <button class="btn btn-primary" id="get-prediction">
+                                <i class="fas fa-magic"></i>
+                                Predict
+                            </button>
+                        </div>
+                        <div id="stock-predictions" class="predictions-list"></div>
+                    </div>
+                </div>
+
+                <!-- Market Predictions -->
+                <div class="dashboard-card market-predictions">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Market Outlook</h2>
+                            <p>AI-powered market forecasts</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-secondary" id="refresh-market-outlook">
+                                <i class="fas fa-sync"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="market-outlook" class="market-outlook-container">
+                            <div class="loading-spinner">Loading market predictions...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Comparison -->
+                <div class="dashboard-card model-comparison">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Model Comparison</h2>
+                            <p>LSTM vs GRU performance</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="model-comparison-results" class="comparison-grid">
+                            <div class="comparison-placeholder">
+                                <i class="fas fa-chart-bar"></i>
+                                <p>Select a stock above to compare models</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Batch Predictions -->
+                <div class="dashboard-card batch-predictions">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Batch Predictions</h2>
+                            <p>Multiple stock forecasts</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="batch-controls">
+                            <input type="text" id="batch-stocks-input" placeholder="Enter stocks separated by commas (e.g., RELIANCE,TCS,HDFCBANK)" class="form-input">
+                            <button class="btn btn-primary" id="get-batch-predictions">
+                                <i class="fas fa-list"></i>
+                                Predict All
+                            </button>
+                        </div>
+                        <div id="batch-predictions-results" class="batch-results"></div>
+                    </div>
+                </div>
+
+                <!-- API Discovery Dashboard -->
+                <div class="dashboard-card api-dashboard">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>API Discovery</h2>
+                            <p>Data source monitoring</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-secondary" id="discover-new-apis">
+                                <i class="fas fa-search"></i>
+                                Discover
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div id="api-discovery-results" class="api-list"></div>
+                    </div>
+                </div>
+
+                <!-- Performance Metrics -->
+                <div class="dashboard-card performance-metrics">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2>Model Performance</h2>
+                            <p>Real-time metrics</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="metrics-grid">
+                            <div class="metric-item">
+                                <span class="metric-label">Response Time</span>
+                                <span class="metric-value" id="avg-response-time">Loading...</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Success Rate</span>
+                                <span class="metric-value" id="success-rate">Loading...</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">Cache Hit Rate</span>
+                                <span class="metric-value" id="cache-hit-rate">Loading...</span>
+                            </div>
+                            <div class="metric-item">
+                                <span class="metric-label">A/B Tests</span>
+                                <span class="metric-value" id="ab-tests-running">Loading...</span>
+                            </div>
+                        </div>
+                        <canvas id="performance-chart" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- NEW: Sentiment-Based Predictions -->
+                <div class="dashboard-card sentiment-predictions">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-brain"></i> Sentiment Analysis Predictions</h2>
+                            <p>AI-powered news sentiment impact forecasting</p>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn btn-sm btn-secondary" id="refresh-sentiment-predictions">
+                                <i class="fas fa-sync"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="sentiment-prediction-controls">
+                            <select id="sentiment-timeframe" class="form-select">
+                                <option value="1">Today's Impact</option>
+                                <option value="3">3-Day Sentiment</option>
+                                <option value="7">Weekly Sentiment</option>
+                            </select>
+                            <button class="btn btn-primary" id="analyze-sentiment-impact">
+                                <i class="fas fa-chart-line"></i>
+                                Analyze Impact
+                            </button>
+                        </div>
+                        <div id="sentiment-predictions-results" class="sentiment-results"></div>
+                    </div>
+                </div>
+
+                <!-- NEW: Options & Derivatives Predictions -->
+                <div class="dashboard-card options-predictions">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-coins"></i> Options & Derivatives</h2>
+                            <p>F&O volatility and pricing predictions</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="options-controls">
+                            <input type="text" id="options-symbol-input" placeholder="Stock symbol" class="form-input">
+                            <select id="options-type" class="form-select">
+                                <option value="call">Call Options</option>
+                                <option value="put">Put Options</option>
+                                <option value="both">Both</option>
+                            </select>
+                            <input type="number" id="strike-price" placeholder="Strike Price" class="form-input">
+                            <button class="btn btn-primary" id="predict-options">
+                                <i class="fas fa-calculator"></i>
+                                Calculate
+                            </button>
+                        </div>
+                        <div id="options-predictions-results" class="options-results"></div>
+                    </div>
+                </div>
+
+                <!-- NEW: Sector Rotation Predictions -->
+                <div class="dashboard-card sector-rotation">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-exchange-alt"></i> Sector Rotation Forecast</h2>
+                            <p>AI-driven sector allocation recommendations</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="sector-rotation-controls">
+                            <select id="rotation-timeframe" class="form-select">
+                                <option value="week">Weekly Rotation</option>
+                                <option value="month">Monthly Outlook</option>
+                                <option value="quarter">Quarterly Forecast</option>
+                            </select>
+                            <button class="btn btn-primary" id="generate-sector-rotation">
+                                <i class="fas fa-chart-pie"></i>
+                                Generate Forecast
+                            </button>
+                        </div>
+                        <div id="sector-rotation-results" class="sector-rotation-chart">
+                            <canvas id="sector-rotation-canvas" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NEW: Risk Assessment -->
+                <div class="dashboard-card risk-assessment">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-shield-alt"></i> AI Risk Assessment</h2>
+                            <p>Portfolio risk analysis and predictions</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="risk-controls">
+                            <input type="text" id="portfolio-stocks" placeholder="Enter portfolio (e.g., TCS:100,RELIANCE:50)" class="form-input">
+                            <select id="risk-horizon" class="form-select">
+                                <option value="1">1 Day VaR</option>
+                                <option value="7">Weekly Risk</option>
+                                <option value="30">Monthly Risk</option>
+                            </select>
+                            <button class="btn btn-primary" id="calculate-risk">
+                                <i class="fas fa-calculator"></i>
+                                Assess Risk
+                            </button>
+                        </div>
+                        <div id="risk-assessment-results" class="risk-results"></div>
+                    </div>
+                </div>
+
+                <!-- NEW: Real-time Model Training -->
+                <div class="dashboard-card model-training">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <h2><i class="fas fa-cogs"></i> Live Model Training</h2>
+                            <p>Real-time model retraining and adaptation</p>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="training-status">
+                            <div class="training-indicator" id="training-status">
+                                <span class="status-dot"></span>
+                                <span id="training-status-text">Monitoring Markets</span>
+                            </div>
+                            <div class="training-metrics">
+                                <div class="metric">
+                                    <label>Last Retrain:</label>
+                                    <span id="last-retrain-time">2 hours ago</span>
+                                </div>
+                                <div class="metric">
+                                    <label>Data Points:</label>
+                                    <span id="training-data-count">15,847</span>
+                                </div>
+                                <div class="metric">
+                                    <label>Model Drift:</label>
+                                    <span id="model-drift-score" class="low">Low</span>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-warning" id="trigger-retrain">
+                            <i class="fas fa-play"></i>
+                            Force Retrain
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
